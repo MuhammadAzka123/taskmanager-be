@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:3001
+@token = [REDACTED]
+
+### Rekomendasi Prioritas AI
+POST {{baseUrl}}/ai/suggest-priority
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Menyelesaikan laporan Tugas",
+  "description": "Deadline besok dan laporan belum selesai"
+}
+
+### Prioritas Tugas Biasa
+POST {{baseUrl}}/ai/suggest-priority
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Merapikan catatan kuliah",
+  "description": "Tidak memiliki deadline khusus"
+}
+
+### Validasi Judul Terlalu Pendek
+POST {{baseUrl}}/ai/suggest-priority
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Hi"
+}
+
+### Request Tanpa JWT
+POST {{baseUrl}}/ai/suggest-priority
+Content-Type: application/json
+
+{
+  "title": "Menyelesaikan tugas penting"
+}

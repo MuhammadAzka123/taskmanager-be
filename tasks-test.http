@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:3001
+@token = [REDACTED]
+@taskId = [REDACTED]
+
+### GET Tasks tanpa JWT
+GET {{baseUrl}}/tasks
+
+### GET Semua Tasks
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+
+### POST Tambah Task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Belajar NestJS",
+  "description": "Mempelajari CRUD dengan Prisma",
+  "priority": "high"
+}
+
+### GET Detail Task
+GET {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+
+### PATCH Update Task
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### DELETE Task
+DELETE {{baseUrl}}/tasks/{{taskId}}
+Authorization: Bearer {{token}}
